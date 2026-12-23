@@ -14,13 +14,16 @@ student={
 df=pd.DataFrame(student)
 print(df)
 
-
-df["average"]=np.mean(df[["math","science","english"]],axis=1).round(2)
+print("\n===average===")
+l=["math","science","english"]
+df["average"]=np.mean(df[l],axis=1).round(2)
 print(df)
 
 
+print("\n===status===")
+print("apply function is used to apply a function along an axis of the DataFrame")
 
-df["status"]=df["average"].apply(lambda x :"pass" if x>=80 else "fail")
+df["status"]=df["average"].apply(lambda x :"pass" if x >= 80 else "fail")
 print(df)
 
 
@@ -32,7 +35,8 @@ print("\n===lowest student===")
 print(df[df["average"]==df["average"].min()])
 
 print("===general statistics===")
-print(df[["math","science","english","average"]].describe())
+c=["math","science","english","average"]
+print(df[c].describe())
 
 plt.bar(df["name"],df["average"],color="steelblue")
 plt.title("student average")
