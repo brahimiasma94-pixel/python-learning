@@ -1,0 +1,5 @@
+Hello, World!
+ line 2: learning file handling in python.
+ line 3: this line was appended later
+.
+ line 4: appended successfully.
